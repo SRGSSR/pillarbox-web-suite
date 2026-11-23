@@ -2,25 +2,30 @@ body {
   max-width: var(--size-md);
   margin: 0 auto;
   padding: var(--size-3);
-  color: var(--gray-1);
+
   font-family: var(--font-sans);
+  color: var(--gray-1);
+
   background-color: var(--gray-9);
 }
 
 header {
   margin: var(--size-2) auto;
   padding-bottom: var(--size-2);
-  color: var(--gray-3);
+
   font-size: var(--font-size-1);
+  color: var(--gray-3);
   text-align: center;
 }
 
 ul {
   margin: var(--size-2) auto;
   padding: 0;
-  list-style-type: none;
-  background-color: var(--gray-8);
   border-radius: var(--radius-2);
+
+  list-style-type: none;
+
+  background-color: var(--gray-8);
   box-shadow: var(--shadow-3);
 }
 
@@ -80,9 +85,11 @@ li:only-child {
 
 a {
   box-sizing: border-box;
-  color: var(--gray-4);
+
   font-size: var(--font-size-2);
+  color: var(--gray-4);
   text-decoration: none;
+
   transition: color 0.3s;
 }
 
@@ -99,6 +106,7 @@ p {
   flex: 1;
   gap: var(--size-4);
   align-items: center;
+
   padding: var(--size-3) 0 var(--size-3) var(--size-4);
 }
 
@@ -124,13 +132,15 @@ p {
   flex: 1;
   align-items: center;
   justify-content: center;
+
   padding: var(--size-4) var(--size-3);
+
   transition: background-color 0.3s;
 }
 
 .github-icon {
-  transition: fill 0.3s;
   fill: var(--gray-5);
+  transition: fill 0.3s;
 }
 
 .link-container > a:hover > .github-icon {

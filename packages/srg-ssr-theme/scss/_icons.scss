@@ -1,11 +1,11 @@
 @at-root {
   @font-face {
-    font-weight: 400;
     font-family: SrgSsrIcons;
+    font-weight: 400;
     font-style: normal;
-    src: inline-asset('assets/fonts/srg-ssr-icons.woff') format('woff');
     // stylelint-disable-next-line plugin/no-unsupported-browser-features -- older browsers already block while the font loads
     font-display: block;
+    src: inline-asset('assets/fonts/srg-ssr-icons.woff') format('woff');
   }
 }
 

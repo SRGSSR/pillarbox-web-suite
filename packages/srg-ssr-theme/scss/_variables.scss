@@ -25,7 +25,7 @@
 
 // stylelint-disable-next-line plugin/no-unsupported-browser-features -- only Safari needs this
 @property --srg-ssr-text-track-offset {
-  syntax: '<length>';
   inherits: true;
   initial-value: 0;
+  syntax: '<length>';
 }

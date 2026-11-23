@@ -70,10 +70,10 @@
     }
 
     .vjs-control-bar::before {
+      pointer-events: none;
       top: 0;
       height: auto;
       background: rgba(0, 0, 0, .6);
-      pointer-events: none;
     }
 
     &.vjs-has-started.vjs-user-inactive.vjs-playing .vjs-control-bar,

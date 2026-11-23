@@ -1,73 +1,87 @@
 @import '@srgssr/svg-button/dist/svg-button.min.css';
 
 .vjs-share-modal.vjs-modal-dialog {
+  pointer-events: none;
   position: absolute;
   z-index: 50;
-  pointer-events: none;
   inset: .666em 1.333em auto auto;
 }
 
 .vjs-share-modal.vjs-modal-dialog:not(.vjs-hidden) {
   position: absolute;
+  inset: 0;
+
   display: flex;
   align-items: center;
+
   height: 100%;
   padding: .6em 0;
-  background: rgb(22 22 22 / 95%);
   border-radius: .4em;
-  inset: 0;
+
+  background: rgb(22 22 22 / 95%);
 }
 
 .vjs-share-toggle.vjs-control.vjs-button {
+  cursor: pointer;
+
   position: absolute;
   top: .666em;
   right: 1.333em;
+
   color: #fff;
+
   visibility: visible;
-  cursor: pointer;
   opacity: 1;
+
   transition: visibility .1s, opacity .1s;
 }
 
 .vjs-has-started.vjs-user-inactive.vjs-playing .vjs-share-toggle.vjs-control.vjs-button {
+  pointer-events: none;
   opacity: 0;
   transition: visibility 1s, opacity 1s;
-  pointer-events: none;
 }
 
 .vjs-share-modal .vjs-modal-dialog-content {
+  pointer-events: auto;
+
   position: relative;
   top: auto;
   left: auto;
+
+  overflow: hidden;
+
   width: 100%;
   max-width: 28em;
   height: auto;
   max-height: 100%;
   margin: auto;
   padding: 1.4em 1.2em 3.7em;
-  overflow: hidden;
   border-radius: .4em;
-  pointer-events: auto;
 }
 
 .vjs-share-modal .vjs-close-button {
+  pointer-events: auto;
+  cursor: pointer;
+
   position: absolute;
+  z-index: 2;
   top: .45em;
   right: max(
     1.333em,
     calc((100% - 28em) / 2 + 1.333em)
   );
-  z-index: 2;
+
   display: none;
+
   width: 2.6em;
   height: 2.4em;
   padding: 0;
-  color: #fff;
+
   font-size: 1.1em;
   line-height: 2.4em;
+  color: #fff;
   text-decoration: none;
-  cursor: pointer;
-  pointer-events: auto;
 }
 
 .vjs-share-modal.vjs-modal-dialog:not(.vjs-hidden) .vjs-close-button {
@@ -80,8 +94,8 @@
 }
 
 .vjs-share-title {
-  font-weight: 500;
   font-size: 1.1em;
+  font-weight: 500;
   line-height: 22px;
 }
 
@@ -103,14 +117,18 @@
 }
 
 .vjs-share-url-option-label {
+  cursor: pointer;
+
   display: flex;
   align-items: center;
+
   width: auto;
   margin-right: 1em;
+
   font-size: .8em;
   line-height: 1.2em;
+
   outline: none;
-  cursor: pointer;
 }
 
 .vjs-share-url-option-input:focus-visible,
@@ -120,14 +138,16 @@
 }
 
 .vjs-share-url-option-input {
+  cursor: pointer;
+
   width: 1.2em;
   height: 1.2em;
   margin: 0 .3em .1em 0;
-  background-color: rgb(51 51 51);
   border: .1em solid #fff;
   border-radius: 50%;
-  cursor: pointer;
+
   appearance: none;
+  background-color: rgb(51 51 51);
 }
 
 .vjs-share-url-option-input:checked {
@@ -143,15 +163,19 @@
 }
 
 .vjs-share-button-collection .vjs-share-button {
+  cursor: pointer;
+
   display: flex;
   flex: 0 0 25%;
   flex-direction: column;
   align-items: center;
+
   margin: 1.2em 0 0;
+
   color: #fff;
   text-decoration: none;
+
   outline: none;
-  cursor: pointer;
 }
 
 .vjs-share-button .vjs-icon-placeholder {
@@ -159,11 +183,14 @@
   flex: none;
   align-items: center;
   justify-content: center;
+
   width: 1.6em;
   height: 1.6em;
-  font-size: 2em;
-  background-color: #333;
   border-radius: 50%;
+
+  font-size: 2em;
+
+  background-color: #333;
 }
 
 .vjs-share-button .vjs-icon-placeholder svg {
@@ -181,23 +208,27 @@
 .vjs-layout-medium .vjs-share-modal.vjs-modal-dialog:not(.vjs-hidden),
 .vjs-layout-large .vjs-share-modal.vjs-modal-dialog:not(.vjs-hidden),
 .vjs-layout-x-large .vjs-share-modal.vjs-modal-dialog:not(.vjs-hidden) {
+  inset: 1em 1.5em auto auto;
+
   width: fit-content;
   max-width: calc(100% - 3.2em);
   height: auto;
   padding: 0;
-  inset: 1em 1.5em auto auto;
 }
 
 .vjs-layout-medium .vjs-share-modal .vjs-modal-dialog-content,
 .vjs-layout-large .vjs-share-modal .vjs-modal-dialog-content,
 .vjs-layout-x-large .vjs-share-modal .vjs-modal-dialog-content {
+  pointer-events: auto;
+
   bottom: 0;
   left: 0;
+
+  overflow: hidden;
+
   width: fit-content;
   max-width: 100%;
   padding: 1.4em 1.2em 2em;
-  overflow: hidden;
-  pointer-events: auto;
 }
 
 .vjs-layout-medium .vjs-share-title,

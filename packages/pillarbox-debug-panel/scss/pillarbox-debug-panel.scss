@@ -2,10 +2,14 @@
   position: absolute;
   bottom: 6em;
   left: 2.1em;
+
   width: 30%;
   padding: 0.8em;
+
   color: #fff;
+
   background-color: rgba(0, 0, 0, 0.7);
+
   transition: bottom .5s;
 
   > * {
@@ -31,6 +35,7 @@
   display: flex;
   gap: 0.5em;
   justify-content: space-between;
+
   font-weight: 800;
   white-space: nowrap;
 }

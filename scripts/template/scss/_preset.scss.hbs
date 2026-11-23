@@ -4,6 +4,7 @@
 
 .{{kebabCase name}} {
   @extend .{{#ifEq platform 'pillarbox'}}pillarbox-js{{else}}video-js{{/ifEq}};
+
   @include meta.load-css('components/title-bar');
   @include meta.load-css('components/control-bar');
   @include meta.load-css('components/progress');
