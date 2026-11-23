@@ -1,20 +1,22 @@
 .pbw-thumbnail-preview {
-  position: absolute;
-  bottom: 4.5em;
+  pointer-events: none;
 
+  position: absolute;
   z-index: 1;
+  bottom: 4.5em;
+  transform: translateX(-1000px);
+
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
 
-  overflow: hidden;
   border-radius: 4px;
 
-  box-shadow: 0px 0px 5px rgba(0,0,0,.2);
-  transform: translateX(-1000px);
   opacity: 0;
+  box-shadow: 0px 0px 5px rgba(0,0,0,.2);
+
   transition: opacity 0.2s ease;
-  pointer-events: none;
 }
 
 .vjs-progress-control:hover .pbw-thumbnail-preview,

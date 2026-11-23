@@ -4,6 +4,7 @@
 
 .srg-ssr-theme {
   @extend .video-js;
+
   @include meta.load-css('icons');
   @include meta.load-css('components/layout');
   @include meta.load-css('components/big-play');

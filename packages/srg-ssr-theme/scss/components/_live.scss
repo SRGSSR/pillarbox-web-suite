@@ -7,11 +7,12 @@
 }
 
 .vjs-live-control {
+  cursor: default;
+  user-select: none;
+
   flex: none;
   align-items: center;
   justify-content: center;
-  cursor: default;
-  user-select: none;
 }
 
 .vjs-seek-to-live-control .vjs-icon-placeholder {
@@ -21,10 +22,12 @@
 .vjs-seek-to-live-text,
 .vjs-live-display {
   padding: .2em .4em;
+  border-radius: .15em;
+
   font-size: 1.4em;
   line-height: 1.25;
+
   background: var(--srg-ssr-neutral);
-  border-radius: .15em;
 }
 
 .vjs-at-live-edge .vjs-seek-to-live-text,

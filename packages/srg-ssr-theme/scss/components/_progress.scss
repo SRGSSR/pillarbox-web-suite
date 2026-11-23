@@ -8,13 +8,13 @@
 }
 
 .vjs-slider {
-  background-color: rgba(255, 255, 255, .24);
   border-radius: 1em;
+  background-color: rgba(255, 255, 255, .24);
 }
 
 .vjs-load-progress {
-  background: rgba(255, 255, 255, .5);
   border-radius: 1em;
+  background: rgba(255, 255, 255, .5);
 }
 
 .vjs-load-progress div {
@@ -22,8 +22,8 @@
 }
 
 .vjs-play-progress {
-  background: var(--srg-ssr-progress);
   border-radius: 1em;
+  background: var(--srg-ssr-progress);
 }
 
 .vjs-play-progress::before,
@@ -37,13 +37,15 @@
 .vjs-time-tooltip,
 .vjs-volume-tooltip {
   padding: .4em .8em;
-  color: var(--srg-ssr-black);
-  font-weight: 500;
-  font-family: inherit;
-  white-space: nowrap;
-  text-shadow: none;
-  background: var(--srg-ssr-white);
   border-radius: .4em;
+
+  font-family: inherit;
+  font-weight: 500;
+  color: var(--srg-ssr-black);
+  text-shadow: none;
+  white-space: nowrap;
+
+  background: var(--srg-ssr-white);
 }
 
 .vjs-progress-control:hover .vjs-time-tooltip,
@@ -59,6 +61,7 @@
     right: calc(var(--srg-ssr-gutter) + var(--srg-ssr-time-width) + var(--srg-ssr-gap));
     bottom: calc(var(--srg-ssr-control-size) + var(--srg-ssr-padding));
     left: calc(var(--srg-ssr-gutter) + var(--srg-ssr-time-width) + var(--srg-ssr-gap));
+
     width: auto;
     margin-left: 0;
   }

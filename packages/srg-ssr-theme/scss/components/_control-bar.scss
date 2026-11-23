@@ -2,14 +2,18 @@
 
 &:not(.vjs-audio-only-mode) {
   .vjs-control-bar {
-    top: 0;
+    pointer-events: none;
+
     z-index: 1;
+    top: 0;
+
+    container-type: size;
     align-items: flex-end;
+
     height: auto;
     padding: 0 var(--srg-ssr-gutter) var(--srg-ssr-padding) calc(var(--srg-ssr-gutter) - var(--srg-ssr-gap));
+
     background: none;
-    pointer-events: none;
-    container-type: size;
   }
 
   .vjs-control-bar > * {
@@ -25,19 +29,21 @@
 
   .vjs-control-bar::before,
   .vjs-control-bar::after {
-    position: absolute;
-    left: 0;
-    z-index: -1;
-    width: 100%;
-    content: '';
     pointer-events: none;
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+    left: 0;
+
+    width: 100%;
   }
 
   .vjs-control-bar::before {
+    pointer-events: auto;
     bottom: 0;
     height: 11.4em;
     background: linear-gradient(transparent, rgba(0, 0, 0, .6) 35%);
-    pointer-events: auto;
   }
 
   .vjs-control-bar::after {
@@ -70,11 +76,12 @@
     display: grid;
     // stylelint-disable-next-line property-no-deprecated
     grid-gap: var(--srg-ssr-gap) 2.4em;
-    grid-template-rows: var(--srg-ssr-control-size) var(--srg-ssr-audio-play-size);
     grid-template-columns: auto 1fr auto;
+    grid-template-rows: var(--srg-ssr-control-size) var(--srg-ssr-audio-play-size);
     gap: var(--srg-ssr-gap) 2.4em;
     // stylelint-enable plugin/no-unsupported-browser-features
     align-content: end;
+
     padding: 0 var(--srg-ssr-gutter) 2em;
 
     .vjs-custom-control-spacer,

@@ -1,12 +1,16 @@
 .vjs-big-play-button {
+  transform: translate(-50%, -50%);
+
   width: 6.4em;
   height: 6.4em;
   margin: 0;
-  font-size: 1em;
-  background-color: var(--srg-ssr-red);
   border: 0;
   border-radius: 50%;
-  transform: translate(-50%, -50%);
+
+  font-size: 1em;
+
+  background-color: var(--srg-ssr-red);
+
   transition: background-color .25s;
 }
 
@@ -17,8 +21,10 @@
 
 .vjs-big-play-button .vjs-icon-placeholder::before {
   left: .058em;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   font-size: 3.6em;
 }

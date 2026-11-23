@@ -32,14 +32,17 @@
   }
 
   .vjs-playback-rate > .vjs-menu-button::before {
+    content: '';
+
     position: absolute;
     top: .4em;
     right: 0;
     bottom: .4em;
     left: 0;
-    background-color: var(--srg-ssr-white);
+
     border-radius: 1.2em;
-    content: '';
+
+    background-color: var(--srg-ssr-white);
   }
 
   .vjs-playback-rate > .vjs-menu-button:hover::before,
@@ -50,11 +53,13 @@
 
   .vjs-playback-rate .vjs-playback-rate-value {
     z-index: 1;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--srg-ssr-black);
-    font-weight: 500;
+
     font-size: 1.2em;
+    font-weight: 500;
+    color: var(--srg-ssr-black);
   }
 }

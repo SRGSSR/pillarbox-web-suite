@@ -7,19 +7,21 @@
 }
 
 .vjs-time-control {
-  padding: 0;
-  line-height: var(--srg-ssr-control-size);
-  text-align: center;
   cursor: default;
   user-select: none;
+
+  padding: 0;
+
+  line-height: var(--srg-ssr-control-size);
+  text-align: center;
 }
 
 .vjs-current-time-display,
 .vjs-duration-display {
-  font-weight: 500;
   font-size: 1.6em;
-  white-space: nowrap;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 @include mixins.video-layout {

@@ -25,8 +25,8 @@
   .vjs-card-button {
     width: 100%;
     padding: 0;
-    background-color: rgb(0, 0, 0, 0.3);
     border-radius: 0.5em;
+    background-color: rgb(0, 0, 0, 0.3);
 
     &:focus {
       background-color: rgb(255, 255, 255, 0.3);
@@ -43,10 +43,10 @@
       height: 6em;
 
       .vjs-card-img {
-        width: auto;
-        background-color: black;
-        border-radius: 0.5em 0 0 0.5em;
         aspect-ratio: 16/9;
+        width: auto;
+        border-radius: 0.5em 0 0 0.5em;
+        background-color: black;
       }
     }
 
@@ -62,9 +62,12 @@
         position: absolute;
         top: 4em;
         right: 17em;
-        color: white;
-        background-color: rgb(0, 0, 0, 0.5);
+
         padding-inline: 0.5em;
+
+        color: white;
+
+        background-color: rgb(0, 0, 0, 0.5);
 
         &.vjs-card-duration-live {
           background-color: rgb(255, 0, 0, 0.5);
@@ -98,16 +101,20 @@
   }
 
   .pbw-repeat-one::after {
+    content: "1";
+
     position: absolute;
     right: 0.5em;
     bottom: 0.5em;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 1em;
     height: 1em;
-    font-size: 1em;
     border-radius: 50%;
-    content: "1";
+
+    font-size: 1em;
   }
 }
