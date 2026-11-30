@@ -13,6 +13,10 @@ To use the components in this suite, you need the following installed on your sy
 
 - Node.js 24 or later
 
+> [!NOTE]
+> Developing in this repository requires Node.js 26 or later, the version defined in the
+> [`.nvmrc`](#using-nvm) file.
+
 ## Quick Start
 
 To get started with this suite, clone this repository:
