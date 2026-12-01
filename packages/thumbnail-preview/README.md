@@ -68,6 +68,7 @@ its behavior:
 | `breakpointsCoeficients` | `BreakpointCoefficients` | [See below](#breakpointcoefficients) | Scaling factors per Video.js breakpoint for responsive thumbnail sizing.                                        |
 | `displayThresholdHeight` | `number`                 | `395`                                | Minimum player height (in pixels) required to display the thumbnail preview. Below this, the preview is hidden. |
 | `resetPositionDelay`     | `number`                 | `300`                                | Delay in milliseconds before resetting the thumbnail’s position after canceling.                                |
+| `findProgressControl`    | `function`               | First control bar's progress control | Receives the player and returns the progress control the thumbnail is added to.                                 |
 
 ##### `ThumbnailSpriteOptions`
 
