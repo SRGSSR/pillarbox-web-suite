@@ -85,6 +85,17 @@ describe('ThumbnailPreview', () => {
         configurable: true,
         get: () => document.body
       });
+
+      const seekBarEl = player.controlBar.progressControl.seekBar.el();
+
+      Object.defineProperty(seekBarEl, 'offsetWidth', {
+        configurable: true,
+        get: () => 400
+      });
+      Object.defineProperty(seekBarEl, 'offsetParent', {
+        configurable: true,
+        get: () => document.body
+      });
     });
 
     it('should be registered and attached to the player', () => {
@@ -114,6 +125,28 @@ describe('ThumbnailPreview', () => {
 
       progressControlEl.dispatchEvent(new PointerEvent('pointerleave'));
       await expect.poll(() => thumbnailPreviewOverlay.el().style.transform).toBe(`translateX(-1000px)`);
+    });
+
+    it('should display the thumbnail frame of the time hovered on the seek bar', () => {
+      const progressControl = player.controlBar.progressControl;
+      const thumbnailPreviewOverlay = progressControl.thumbnailPreviewOverlay;
+      const thumbnailImg = thumbnailPreviewOverlay.el().querySelector('.pbw-thumbnail');
+      const seekBarEl = progressControl.seekBar.el();
+
+      Object.defineProperty(seekBarEl, 'offsetWidth', {
+        configurable: true,
+        get: () => 200
+      });
+      Object.defineProperty(seekBarEl, 'offsetLeft', {
+        configurable: true,
+        get: () => 100
+      });
+
+      progressControl.el().dispatchEvent(new PointerEvent('pointermove', {
+        clientX: 150
+      }));
+
+      expect(thumbnailImg.style.left).toBe(`-200px`);
     });
 
     it('should hide the thumbnail preview if the current player\'s height is below the threshold', () => {
@@ -304,6 +337,79 @@ describe('ThumbnailPreview', () => {
 
       expect(player.controlBar).toBeUndefined();
       expect(player.thumbnailPreview().thumbnailPreviewOverlay).toBeUndefined();
+    });
+  });
+
+  describe('when progress control is in a custom control bar', () => {
+
+    it('should attach the thumbnail preview overlay to the progress control', async() => {
+      player = videojs(videoElement, {
+        children: [
+          'mediaLoader',
+          {
+            name: 'BottomControlBar',
+            componentClass: 'ControlBar',
+            children: ['progressControl']
+          }
+        ],
+        plugins: {
+          thumbnailPreview: {
+            sprite: {
+              rows: 1,
+              columns: 10,
+              thumbnailHeight: 100,
+              thumbnailWidth: 100,
+              interval: 10000,
+              url: 'https://il.srgssr.ch/spritesheet/urn/rts/video/14683290/sprite-14683290.jpeg'
+            }
+          }
+        }
+      });
+
+      await new Promise((resolve) => player.ready(() => resolve()));
+
+      const progressControl = player.BottomControlBar.progressControl;
+      const thumbnailPreviewOverlay = player.thumbnailPreview().thumbnailPreviewOverlay;
+
+      expect(player.controlBar).toBeUndefined();
+      expect(thumbnailPreviewOverlay).toBe(progressControl.getChild('ThumbnailPreviewOverlay'));
+      expect(thumbnailPreviewOverlay.active).toBeTruthy();
+    });
+
+    it('should attach the thumbnail preview overlay to the progress control found by the findProgressControl option', async() => {
+      player = videojs(videoElement, {
+        children: [
+          'mediaLoader',
+          'controlBar',
+          {
+            name: 'BottomControlBar',
+            componentClass: 'ControlBar',
+            children: ['progressControl']
+          }
+        ],
+        plugins: {
+          thumbnailPreview: {
+            findProgressControl: (p) => p.BottomControlBar.progressControl,
+            sprite: {
+              rows: 1,
+              columns: 10,
+              thumbnailHeight: 100,
+              thumbnailWidth: 100,
+              interval: 10000,
+              url: 'https://il.srgssr.ch/spritesheet/urn/rts/video/14683290/sprite-14683290.jpeg'
+            }
+          }
+        }
+      });
+
+      await new Promise((resolve) => player.ready(() => resolve()));
+
+      const progressControl = player.BottomControlBar.progressControl;
+      const thumbnailPreviewOverlay = player.thumbnailPreview().thumbnailPreviewOverlay;
+
+      expect(thumbnailPreviewOverlay).toBe(progressControl.getChild('ThumbnailPreviewOverlay'));
+      expect(thumbnailPreviewOverlay.getProgressControl()).toBe(progressControl);
+      expect(player.controlBar.progressControl.getChild('ThumbnailPreviewOverlay')).toBeUndefined();
     });
   });
 
