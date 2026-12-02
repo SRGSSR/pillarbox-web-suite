@@ -66,5 +66,9 @@
   {
     "name": "srg-ssr-theme",
     "description": "The default video.js theme defined by the SRG SSR."
+  },
+  {
+    "name": "metadata-updater",
+    "description": "Periodically polls media compositions for schedule live streams to keep metadata, chapters, time intervals, and blocked segments up to date during playback."
   }
 ]
