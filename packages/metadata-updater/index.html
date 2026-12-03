@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MetadataUpdater Demo</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+
+  <body>
+    <video id="player" class="pillarbox-js" controls muted></video>
+
+    <script type="module">
+      import '@srgssr/pillarbox-web/dist/pillarbox.min.css';
+      import pillarbox from '@srgssr/pillarbox-web';
+      import './src/metadata-updater.js';
+
+      // Handle URL parameters
+      const searchParams = new URLSearchParams(location.search);
+      const debug = searchParams.has('debug');
+      const ilHost = searchParams.get('ilHost') || undefined;
+      const language = searchParams.get('language');
+      const urn = searchParams.get('urn') || 'urn:rts:video:14683290';
+
+      // Create a pillarbox player instance with the MetadataUpdater enabled
+      window.player = pillarbox('player', {
+        debug,
+        language,
+        srgOptions: {
+          dataProviderHost: ilHost
+        },
+        metadataUpdater: {
+          pollingInterval: 5_000
+        }
+      }, () => {
+        player.controlBar.lockShowing();
+      });
+
+      player.on('srgssr/metadata-update', ({ data }) => console.log(data));
+
+      player.on('loadeddata', () => setTimeout(
+        () => player.trigger('durationchange'),
+        (player.options().liveTracker.trackingThreshold + 1) * 1000
+      )
+      );
+
+      player.on('error', e => {
+        const { metadata: {
+          errorType,
+          src: {
+            mediaData: {
+              validFrom,
+              urn
+            } = {}
+          } = {}
+        } = {}
+        } = player.error() || {};
+
+        if (errorType !== 'STARTDATE') return;
+
+        const streamEventInterval = setInterval(() => {
+          if (Date.now() < validFrom.getTime()) return;
+
+          clearInterval(streamEventInterval);
+
+          player.src({ src: urn, type: 'srgssr/urn' });
+        }, 1_000);
+      });
+
+      // Load the video source for the player
+      player.src({
+        src: urn,
+        type: 'srgssr/urn',
+        disableTrackers: true
+      });
+
+      // Expose player for debugging
+      window.player = player;
+      window.pillarbox = pillarbox;
+    </script>
+  </body>
+
+</html>
