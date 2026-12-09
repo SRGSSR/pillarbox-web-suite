@@ -24,21 +24,18 @@ export class ThumbnailPreview extends Plugin {
    * @param {import('./components/thumbnail-preview-overlay.js').BreakpointCoefficients} [options.breakpointsCoeficients] - Coefficients for responsive scaling.
    * @param {number} [options.displayThresholdHeight] - Height threshold under which the thumbnail is hidden.
    * @param {number} [options.resetPositionDelay=300] - Delay in milliseconds before resetting the thumbnail position after canceling (defaults to 300ms).
+   * @param {function(import('video.js/dist/types/player.js').default): import('video.js/dist/types/control-bar/progress-control/progress-control').default} [options.findProgressControl] - Overrides how the progress control is found.
    */
   constructor(player, options) {
     super(player);
 
-    if (this.isProgressControlDisabled()) {
-      log.error(
-        'Cannot initialize because no ProgressControl component was found in ' +
-        'the player’s ControlBar. Make sure the player is configured with ' +
-        'controlBar.progressControl enabled.'
-      );
+    options = this.options_ = videojs.obj.merge(this.options_, options);
+
+    if (options.findProgressControl || this.isProgressControlDisabled()) {
+      this.player.ready(() => this.attach(this.findProgressControl()));
 
       return;
     }
-
-    options = this.options_ = videojs.obj.merge(this.options_, options);
 
     this.player.options({
       controlBar: {
@@ -54,6 +51,43 @@ export class ThumbnailPreview extends Plugin {
       this.thumbnailPreviewOverlay = progressControl.thumbnailPreviewOverlay;
       this.thumbnailPreviewOverlay.init();
     });
+  }
+
+  /**
+   * Finds the progress control the thumbnail preview overlay is added to.
+   *
+   * @returns {import('video.js/dist/types/control-bar/progress-control/progress-control').default|undefined} The progress control, if available.
+   */
+  findProgressControl() {
+    const { findProgressControl } = this.options_;
+
+    if (findProgressControl) return findProgressControl(this.player);
+
+    return this.player.children()
+      .map(child => child.getChild?.('ProgressControl'))
+      .find(Boolean);
+  }
+
+  /**
+   * Adds the thumbnail preview overlay to a progress control.
+   *
+   * @param {import('video.js/dist/types/control-bar/progress-control/progress-control').default} [progressControl] - The progress control.
+   */
+  attach(progressControl) {
+    if (!progressControl) {
+      log.error(
+        'Cannot initialize because no ProgressControl component was found ' +
+        'in the player.'
+      );
+
+      return;
+    }
+
+    this.thumbnailPreviewOverlay = progressControl.addChild(
+      'ThumbnailPreviewOverlay',
+      this.options_
+    );
+    this.thumbnailPreviewOverlay.init();
   }
 
   /**
