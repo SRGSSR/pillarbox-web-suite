@@ -5,6 +5,7 @@ import videojs from 'video.js';
  * @type {typeof import('video.js/dist/types/component').default}
  */
 const Component = videojs.getComponent('Component');
+const ProgressControl = videojs.getComponent('ProgressControl');
 const log = videojs.log.createLogger('thumbnail-preview-overlay');
 
 /**
@@ -102,6 +103,10 @@ class ThumbnailPreviewOverlay extends Component {
    * @returns {import('video.js/dist/types/control-bar/progress-control/progress-control').default} The progress control component, if available.
    */
   getProgressControl() {
+    if (this.parentComponent_ instanceof ProgressControl) {
+      return this.parentComponent_;
+    }
+
     return this.player().controlBar?.progressControl;
   }
 
@@ -215,7 +220,11 @@ class ThumbnailPreviewOverlay extends Component {
     );
 
     const position = this.calculateThumbnailHolderPosition(rect, point);
-    const seekingTime = Math.floor(this.player().duration() * point);
+    const seekingTime = Math.floor(this.player().duration() *
+      videojs.dom.getPointerPosition(
+        progressControl.getChild('SeekBar').el(),
+        event
+      ).x);
 
     this.el().style.transform = `translateX(${position}px)`;
     this.calculateFrame(seekingTime);
