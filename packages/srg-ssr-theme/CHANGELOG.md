@@ -1,3 +1,10 @@
+# [@srgssr/srg-ssr-theme-v1.1.0](https://github.com/SRGSSR/pillarbox-web-suite/compare/@srgssr/srg-ssr-theme-v1.0.0...@srgssr/srg-ssr-theme-v1.1.0) (2026-12-17)
+
+
+### Features
+
+* **srg-ssr-theme:** add a chapters panel ([2b082c4](https://github.com/SRGSSR/pillarbox-web-suite/commit/2b082c40bde8656e535115e1ef635d5f63134de5))
+
 # @srgssr/srg-ssr-theme-v1.0.0 (2026-10-21)
 
 
