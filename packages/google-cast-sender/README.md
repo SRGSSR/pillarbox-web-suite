@@ -85,9 +85,9 @@ The following event is emitted by the Google cast sender plugin:
 
 **Event Payload:**
 
-| Property  | Type   | Description                                                                              |
-|-----------|--------|------------------------------------------------------------------------------------------|
-| `changes` | Object | An object containing the properties that have changed. Possible keys are `sessionState`. |
+| Property  | Type   | Description                                                                                              |
+|-----------|--------|----------------------------------------------------------------------------------------------------------|
+| `changes` | Object | An object containing the properties that have changed. Possible keys are `sessionState` and `castState`. |
 
 **Example Usage:**
 

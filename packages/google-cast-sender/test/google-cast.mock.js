@@ -59,6 +59,7 @@ window.cast = {
     },
     CastContextEventType: {
       SESSION_STATE_CHANGED: 'session_state_changed',
+      CAST_STATE_CHANGED: 'cast_state_changed',
     },
     RemotePlayer: vi.fn(),
     RemotePlayerController: vi.fn(function() {
@@ -73,6 +74,8 @@ window.cast = {
       SESSION_ENDED: 'session_ended',
     },
     CastState: {
+      NO_DEVICES_AVAILABLE: 'no_devices_available',
+      NOT_CONNECTED: 'not_connected',
       CONNECTED: 'connected',
     },
   },
