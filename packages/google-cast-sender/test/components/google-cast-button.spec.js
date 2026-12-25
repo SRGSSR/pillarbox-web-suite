@@ -78,8 +78,18 @@ describe('GoogleCastButton', () => {
       expect(GoogleCastButton.VERSION).toBeDefined();
     });
 
-    it('should not hide the button if chrome is available', () => {
+    it('should hide the button initially', () => {
+      expect(player.controlBar.GoogleCastButton.hasClass('vjs-hidden')).toBeTruthy();
+    });
+
+    it('should toggle the button visibility according to the cast state', () => {
+      const { NOT_CONNECTED, NO_DEVICES_AVAILABLE } = window.cast.framework.CastState;
+
+      player.googleCastSender().castStateChangedListener({ castState: NOT_CONNECTED });
       expect(player.controlBar.GoogleCastButton.hasClass('vjs-hidden')).toBeFalsy();
+
+      player.googleCastSender().castStateChangedListener({ castState: NO_DEVICES_AVAILABLE });
+      expect(player.controlBar.GoogleCastButton.hasClass('vjs-hidden')).toBeTruthy();
     });
 
     it('should call requestSession when clicked', () => {

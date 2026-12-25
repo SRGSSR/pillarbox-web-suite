@@ -91,6 +91,8 @@ class GoogleCastSender extends Plugin {
     this.#options = videojs.obj.merge(this.#options, options);
     this.sessionStateChangedListener =
       this.sessionStateChangedListener.bind(this);
+    this.castStateChangedListener =
+      this.castStateChangedListener.bind(this);
 
     this.loadCastSenderScript();
   }
@@ -176,6 +178,10 @@ class GoogleCastSender extends Plugin {
     }
 
     this.setState({ sessionState: sessionState });
+  }
+
+  castStateChangedListener({ castState }) {
+    this.setState({ castState });
   }
 
   /**
@@ -325,7 +331,7 @@ class GoogleCastSender extends Plugin {
    * It will:
    * - initialize the CastContext
    * - add the default cast launcher if the option is set to true
-   * - setup the SESSION_STATE_CHANGED listener
+   * - setup the SESSION_STATE_CHANGED and CAST_STATE_CHANGED listeners
    *
    * @param {boolean} isAvailable whether the API is available
    */
@@ -350,6 +356,12 @@ class GoogleCastSender extends Plugin {
     this.#castContext.addEventListener(
       cast.framework.CastContextEventType.SESSION_STATE_CHANGED,
       this.sessionStateChangedListener
+    );
+
+    this.setState({ castState: this.#castContext.getCastState() });
+    this.#castContext.addEventListener(
+      cast.framework.CastContextEventType.CAST_STATE_CHANGED,
+      this.castStateChangedListener
     );
   }
 
@@ -427,7 +439,7 @@ class GoogleCastSender extends Plugin {
   }
 
   /**
-   * Removes the session state change listener from the CastContext.
+   * Removes the session and cast state change listeners from the CastContext.
    *
    * @private
    */
@@ -437,6 +449,10 @@ class GoogleCastSender extends Plugin {
     this.#castContext.removeEventListener(
       cast.framework.CastContextEventType.SESSION_STATE_CHANGED,
       this.sessionStateChangedListener
+    );
+    this.#castContext.removeEventListener(
+      cast.framework.CastContextEventType.CAST_STATE_CHANGED,
+      this.castStateChangedListener
     );
   }
 

@@ -135,6 +135,11 @@ describe('GoogleCastSender', () => {
         window.cast.framework.CastContextEventType.SESSION_STATE_CHANGED,
         expect.any(Function)
       );
+
+      expect(addEventListenerSpy).toHaveBeenCalledWith(
+        window.cast.framework.CastContextEventType.CAST_STATE_CHANGED,
+        expect.any(Function)
+      );
     });
   });
 
@@ -173,6 +178,19 @@ describe('GoogleCastSender', () => {
 
       googleCastSender.sessionStateChangedListener(event);
       expect(spy).toHaveBeenCalledOnce();
+    });
+  });
+
+  describe('cast state changes', () => {
+    it('should set the initial castState and update it', () => {
+      const { NO_DEVICES_AVAILABLE, NOT_CONNECTED } = window.cast.framework.CastState;
+
+      window.cast.framework.CastContext.getInstance().getCastState.mockReturnValueOnce(NO_DEVICES_AVAILABLE);
+      googleCastSender.onGCastApiAvailable(true);
+      expect(googleCastSender.state.castState).toBe(NO_DEVICES_AVAILABLE);
+
+      googleCastSender.castStateChangedListener({ castState: NOT_CONNECTED });
+      expect(googleCastSender.state.castState).toBe(NOT_CONNECTED);
     });
   });
 

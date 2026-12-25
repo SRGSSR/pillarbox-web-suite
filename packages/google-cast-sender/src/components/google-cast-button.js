@@ -46,6 +46,10 @@ class GoogleCastButton extends SvgButton {
       this.toggleState(changes.sessionState.to).catch(reason =>
         log.error(`There was a problem loading the provided Idle Icon`, reason));
     }
+
+    if ('castState' in changes) {
+      this.toggleVisibility(changes.castState.to);
+    }
   };
 
   /**
@@ -80,14 +84,11 @@ class GoogleCastButton extends SvgButton {
   constructor(player, options = {}) {
     super(player, options);
 
-    if (!window.chrome) {
-      this.hide();
-    }
-
     if (!player.usingPlugin('googleCastSender')) {
       log.error('The google-cast-sender plugin is required');
     }
 
+    this.toggleVisibility(this.googleCastSender().state.castState);
     this.appendIcon(this.options().idleIcon).catch((reason) =>
       log.error(`There was a problem loading the provided Idle Icon`, reason));
     this.googleCastSender().on('statechanged', this.#onCastStateChanged);
@@ -141,6 +142,17 @@ class GoogleCastButton extends SvgButton {
       case SESSION_ENDED:
         await this.appendIcon(this.options().idleIcon);
         break;
+    }
+  }
+
+  toggleVisibility(castState) {
+    if (
+      castState &&
+      castState !== cast.framework.CastState.NO_DEVICES_AVAILABLE
+    ) {
+      this.show();
+    } else {
+      this.hide();
     }
   }
 
